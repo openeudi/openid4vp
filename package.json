@@ -36,7 +36,7 @@
     "oidf:ci": "node scripts/oidf-ci-run.mjs"
   },
   "dependencies": {
-    "@openeudi/dcql": "^0.3.0",
+    "@openeudi/dcql": "^0.3.1",
     "@peculiar/x509": "^2.0.0",
     "@xmldom/xmldom": "^0.9.12",
     "cbor-x": "^1.6.0",
