@@ -141,6 +141,33 @@ describe('verifyPresentation — mismatch paths (valid: false)', () => {
         });
     });
 
+    it.each(['constructor', '__proto__', 'toString'])(
+        'reports missing_claims for a claim path naming the inherited property %s',
+        async (name) => {
+            // OpenID4VP 1.0 §7.1.1: only own keys of the claims object are selected.
+            const inheritedClaimQuery: DcqlQuery = {
+                credentials: [
+                    {
+                        id: 'pid',
+                        format: 'dc+sd-jwt',
+                        meta: { vct_values: ['urn:eu.europa.ec.eudi:pid:1'] },
+                        claims: [{ path: [name] }],
+                    },
+                ],
+            };
+
+            const result = await verifyPresentation(signedSdJwtVp.sdJwt, inheritedClaimQuery, {
+                trustedCertificates: [issuerKey.certDerBytes],
+                nonce: vpNonce,
+                audience: vpAudience,
+            });
+
+            expect(result.valid).toBe(false);
+            expect(result.submission).toBeNull();
+            expect(result.match.unmatched[0]).toMatchObject({ reason: 'missing_claims', detail: `/${name}` });
+        }
+    );
+
     it('reports value_mismatch when claim present but values filter excludes', async () => {
         // PID fixture has given_name: 'Ada'. Query demands given_name in ['BOB']
         // → claim resolves but no value in the filter list matches.
