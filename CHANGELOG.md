@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.21.1] — 2026-12-04
+
 ### Fixed
 
 - DCQL: a claims path element that names an `Object.prototype` member (`constructor`, `__proto__`, `toString`, …) no longer matches a credential that lacks that claim. `@openeudi/dcql` is now required at `^0.3.1`, which selects own keys only (OpenID4VP 1.0 §7.1.1). Before, `verifyPresentation` could accept a presentation that lacked such a requested claim.
